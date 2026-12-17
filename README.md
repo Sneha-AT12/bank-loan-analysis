@@ -2,14 +2,14 @@
 
 <p align="center">
   <b>How many loans are issued, how much is collected, and which loans are good or bad?</b><br>
-  An analysis of bank loan data using SQL, Python, Excel and Power BI.
+  An analysis of bank loan data using SQL, Python, an Excel dashboard and a Power BI dashboard.
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Excel-Dashboard-217346?logo=microsoftexcel&logoColor=white" alt="Excel">
   <img src="https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black" alt="Power BI">
   <img src="https://img.shields.io/badge/SQL-Queries-4C72B0" alt="SQL">
   <img src="https://img.shields.io/badge/Python-Notebook-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Excel-Report-217346?logo=microsoftexcel&logoColor=white" alt="Excel">
 </p>
 
 <hr>
@@ -22,8 +22,9 @@
   <li><a href="#questions">The Questions</a><br></li>
   <li><a href="#tools">Tools I Used</a><br></li>
   <li><a href="#structure">Project Structure</a><br></li>
-  <li><a href="#kpis">KPIs and Measures</a><br></li>
-  <li><a href="#dashboard">The Power BI Dashboard</a><br></li>
+  <li><a href="#kpis">KPIs and Definitions</a><br></li>
+  <li><a href="#excel">Excel Dashboard</a><br></li>
+  <li><a href="#powerbi">Power BI Dashboard</a><br></li>
   <li><a href="#insights">Key Insights</a><br></li>
   <li><a href="#learned">What I Learned</a><br></li>
   <li><a href="#challenges">Challenges I Faced</a><br></li>
@@ -39,9 +40,9 @@
 
 <p>
 This project analyzes bank loan applications from start to finish.
-I explored the data with <b>Python</b>, answered business questions with <b>SQL</b>, built a summary in <b>Excel</b>,
-and presented everything in an interactive <b>Power BI</b> report with <b>DAX</b> measures.
-The report helps a bank monitor <b>loan applications, funded amount, amount collected, interest rate and debt-to-income ratio (DTI)</b>,
+I explored the data with <b>Python</b>, answered business questions with <b>SQL</b>, built an interactive <b>Excel dashboard</b>,
+and created a second interactive dashboard in <b>Power BI</b> with <b>DAX</b> measures.
+Both dashboards track <b>loan applications, funded amount, amount received, interest rate and debt-to-income ratio (DTI)</b>,
 and separate <b>good loans</b> from <b>bad loans</b>.
 </p>
 
@@ -50,7 +51,7 @@ and separate <b>good loans</b> from <b>bad loans</b>.
 <h1 id="problem">📌 Problem Statement</h1>
 
 <p>
-The bank wants to track its lending performance and find out which groups of borrowers carry more risk.
+The bank wants to monitor its lending performance and understand which loans carry more risk.
 The full problem statement is in
 <a href="Problem%20Statement.pptx"><code>Problem Statement.pptx</code></a>.
 </p>
@@ -60,17 +61,17 @@ The full problem statement is in
 <h1 id="questions">❓ The Questions</h1>
 
 <ol>
-  <li><b>How many loan applications were received, how much money was funded, and how much was collected?</b></li>
+  <li><b>How many loan applications were received, how much money was funded, and how much was received?</b></li>
   <br>
   <li><b>What are the average interest rate and the average DTI?</b></li>
   <br>
-  <li><b>How does this month compare with the previous month and the previous year?</b></li>
+  <li><b>How does the current month compare with the previous month?</b></li>
   <br>
   <li><b>What share of loans are good loans and what share are bad loans?</b></li>
   <br>
-  <li><b>How does lending vary by state, loan term, employment length, purpose and home ownership?</b></li>
+  <li><b>How do loan status groups (Fully Paid, Charged Off, Current) differ in amount, interest rate and DTI?</b></li>
   <br>
-  <li><b>Which loan grades and borrower groups have the most bad loans?</b></li>
+  <li><b>How does lending vary by grade, purpose, state and loan term?</b></li>
 </ol>
 
 <br>
@@ -82,11 +83,11 @@ The full problem statement is in
     <tr><th align="left">Tool</th><th align="left">Purpose</th></tr>
   </thead>
   <tbody>
-    <tr><td><b>🗄️ SQL</b></td><td>Answering business questions and calculating KPIs from the data</td></tr>
+    <tr><td><b>🗄️ SQL</b></td><td>Answering business questions and calculating KPIs</td></tr>
     <tr><td><b>🐍 Python (Jupyter Notebook)</b></td><td>Data exploration and analysis</td></tr>
-    <tr><td><b>📗 Excel</b></td><td>Summary report</td></tr>
+    <tr><td><b>📗 Excel</b></td><td>Interactive dashboard with KPI cards, charts, slicers and navigation buttons</td></tr>
     <tr><td><b>📈 Power BI</b></td><td>Interactive dashboard with slicers and page navigation</td></tr>
-    <tr><td><b>🧮 DAX</b></td><td>KPI, Month-to-date (MTD) and Year-over-year (YoY) measures</td></tr>
+    <tr><td><b>🧮 DAX</b></td><td>KPI, Month-to-date (MTD) and Year-over-year (YoY) measures in Power BI</td></tr>
     <tr><td><b>🔀 Git &amp; GitHub</b></td><td>Version control and sharing the project</td></tr>
   </tbody>
 </table>
@@ -101,16 +102,14 @@ The full problem statement is in
  ┣ 📄 Problem Statement.pptx           # Business problem and requirements
  ┣ 📄 SQL_Bank Loan Project.docx       # SQL queries and results
  ┣ 📓 Bank Loan Analysis.ipynb         # Python analysis
- ┣ 📗 Bank Loan Report .xlsx           # Excel report
- ┣ 📈 Bank Loan Report_Power BI.pbix   # Power BI dashboard
+ ┣ 📗 Bank Loan Report .xlsx           # Excel dashboard (Data, Design, Summary, Overview)
+ ┣ 📈 Bank Loan Report_Power BI.pbix   # Power BI dashboard (Summary, Overview, Details)
  ┗ 📄 README.md
 ```
 
 <br>
 
-<h1 id="kpis">📏 KPIs and Measures</h1>
-
-<p>Each KPI has a total, a Month-to-date (MTD) value and a Year-over-year (YoY) comparison.</p>
+<h1 id="kpis">📏 KPIs and Definitions</h1>
 
 <table align="center">
   <thead>
@@ -122,71 +121,93 @@ The full problem statement is in
     <tr><td><b>Total Amount Received</b></td><td>Money collected from borrowers</td></tr>
     <tr><td><b>Average Interest Rate</b></td><td>Average rate charged on loans</td></tr>
     <tr><td><b>Average DTI</b></td><td>Average debt-to-income ratio of borrowers</td></tr>
-    <tr><td><b>Good Loans</b></td><td>Applications, funded amount and collections for good loans</td></tr>
-    <tr><td><b>Bad Loans</b></td><td>Applications, funded amount and collections for bad loans</td></tr>
+    <tr><td><b>MTD</b></td><td>Month-to-date value for the latest month</td></tr>
+    <tr><td><b>MoM</b></td><td>Month-over-month change compared with the previous month (Excel dashboard)</td></tr>
+    <tr><td><b>YoY</b></td><td>Year-over-year change compared with the previous year (Power BI dashboard)</td></tr>
+    <tr><td><b>Good Loans</b></td><td>Loans with status <b>Fully Paid</b> or <b>Current</b></td></tr>
+    <tr><td><b>Bad Loans</b></td><td>Loans with status <b>Charged Off</b></td></tr>
   </tbody>
 </table>
 
-<details>
-  <summary><b>👉 Click to see an example DAX measure</b></summary>
-  <br>
+<br>
 
-```text
-✏️ Paste one of your own DAX measures here, for example your Total Loan Applications or MTD measure.
-```
+<h1 id="excel">📗 Excel Dashboard</h1>
 
-</details>
+<h3>The Excel workbook has these sheets:</h3>
+
+<table align="center">
+  <thead>
+    <tr><th align="left">Sheet</th><th align="left">Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Data</b></td><td>The loan data used by the dashboards</td></tr>
+    <tr><td><b>Design</b></td><td>Layout, colors, icons and buttons used to build the dashboards</td></tr>
+    <tr><td><b>Summary</b></td><td>Dashboard with KPI cards, good vs bad loans and loan status results</td></tr>
+    <tr><td><b>Overview</b></td><td>Dashboard with charts that break down lending</td></tr>
+  </tbody>
+</table>
+
+<p>
+Each dashboard has <b>navigation buttons</b> (Summary, Overview, Details) and <b>slicers</b> for loan grade and purpose, so the reader can filter every KPI and chart.
+</p>
+
+<h2>1️⃣ Summary Dashboard</h2>
+
+<p align="center">
+  <img src="images/1_excel_summary.png" width="850" alt="Excel Bank Loan Report Summary dashboard">
+</p>
+<p align="center"><i>Excel Summary dashboard: KPI cards with MTD and MoM, good vs bad loans, and results by loan status.</i></p>
+
+<h2>2️⃣ Overview Dashboard</h2>
+
+<p align="center">
+  <img src="images/2_excel_overview.png" width="850" alt="Excel Bank Loan Report Overview dashboard">
+</p>
+<p align="center"><i>Excel Overview dashboard: lending broken down by different groups.</i></p>
 
 <br>
 
-<h1 id="dashboard">📈 The Power BI Dashboard</h1>
+<h1 id="powerbi">📈 Power BI Dashboard</h1>
 
-<p>The report has <b>3 pages</b>. Every page has slicers for <b>Good vs Bad Loan</b>, <b>Grade</b> and <b>State</b>, and a navigation menu to move between pages.</p>
+<p>
+The Power BI report has <b>3 pages</b> (Summary, Overview and Details). Every page has slicers for <b>Good vs Bad Loan</b>, <b>Grade</b> and <b>State</b>, and a navigation menu.
+The KPI cards use DAX measures for <b>MTD</b> and <b>YoY</b>.
+</p>
 
 <h2>1️⃣ Summary</h2>
-
-<p>The Summary page shows all KPI cards with MTD and YoY values, donut charts for good and bad loans, and a table of results by loan status.</p>
-
 <p align="center">
-  <img src="images/1_summary.png" width="850" alt="Bank Loan Summary page">
+  <img src="images/3_powerbi_summary.png" width="850" alt="Power BI Summary page">
 </p>
-<p align="center"><i>Summary page: KPIs, good vs bad loan split and loan status table.</i></p>
-
-<hr>
+<p align="center"><i>Power BI Summary page: KPIs, good vs bad loan split and loan status table.</i></p>
 
 <h2>2️⃣ Overview</h2>
-
-<p>The Overview page shows the funded amount in different ways: by month (with a selector to switch the measure), by state on a map, by loan term, by employment length, by purpose and by home ownership.</p>
-
+<p>Funded amount by month (with a measure selector), by state on a map, by loan term, by employment length, by purpose and by home ownership.</p>
 <p align="center">
-  <img src="images/2_overview.png" width="850" alt="Bank Loan Overview page">
+  <img src="images/4_powerbi_overview.png" width="850" alt="Power BI Overview page">
 </p>
-<p align="center"><i>Overview page: trend, state map and breakdown charts.</i></p>
-
-<hr>
+<p align="center"><i>Power BI Overview page: trend, state map and breakdown charts.</i></p>
 
 <h2>3️⃣ Details</h2>
-
-<p>The Details page is a table of loans by purpose, home ownership, grade and sub grade, so a reader can look at the records behind the charts.</p>
-
+<p>A loan-level table by purpose, home ownership, grade and sub grade.</p>
 <p align="center">
-  <img src="images/3_details.png" width="850" alt="Bank Loan Details page">
+  <img src="images/5_powerbi_details.png" width="850" alt="Power BI Details page">
 </p>
-<p align="center"><i>Details page: loan-level table with slicers.</i></p>
+<p align="center"><i>Power BI Details page: table with slicers.</i></p>
 
 <br>
 
 <h1 id="insights">💡 Key Insights</h1>
 
-<p>✏️ Replace these prompts with your findings from the dashboard (numbers included):</p>
+<p>These figures come from the Summary dashboard.</p>
 
 <ul>
-  <li>📝 <b>Overall:</b> how many applications, how much funded, how much collected?</li>
-  <li>📝 <b>Good vs bad loans:</b> what share of loans are bad, and how much money is linked to them?</li>
-  <li>📝 <b>Trend:</b> which months had the highest funded amount, and how does MTD compare with the previous month?</li>
-  <li>📝 <b>Geography:</b> which states have the highest funded amount?</li>
-  <li>📝 <b>Borrowers:</b> which purpose, term, employment length or home ownership group has the most lending?</li>
-  <li>📝 <b>Risk:</b> which grades have more bad loans?</li>
+  <li>The bank received <b>38.6K loan applications</b> and funded <b>$435.8M</b>. It received <b>$473.1M</b> back, which is more than the funded amount because borrowers repay with interest.</li>
+  <li>The average interest rate is <b>12.05%</b> and the average DTI is <b>13.33%</b>.</li>
+  <li>Month-to-date, the bank had <b>4.3K applications</b> (+6.9% MoM), <b>$54.0M funded</b> (+13.0% MoM) and <b>$58.1M received</b> (+15.8% MoM), so lending is growing.</li>
+  <li><b>86.18%</b> of loans are good loans (33.2K applications, $370.2M funded). <b>13.82%</b> are bad loans (5.3K applications, $65.5M funded).</li>
+  <li>Good loans returned <b>$435.8M</b> on <b>$370.2M</b> funded. Bad loans returned only <b>$37.3M</b> on <b>$65.5M</b> funded, about 57% of the money lent.</li>
+  <li>Charged Off loans have a higher interest rate (<b>13.88%</b>) and higher DTI (<b>14.00%</b>) than Fully Paid loans (<b>11.64%</b> and <b>13.17%</b>).</li>
+  <li>Current loans have the highest interest rate (<b>15.10%</b>) and the highest DTI (<b>14.72%</b>), so they are worth monitoring.</li>
 </ul>
 
 <br>
@@ -194,13 +215,13 @@ The full problem statement is in
 <h1 id="learned">🎓 What I Learned</h1>
 
 <ol>
-  <li><b>End-to-end workflow:</b> moving from a business problem to SQL, Python, Excel and a final dashboard.</li>
+  <li><b>End-to-end workflow:</b> moving from a business problem to SQL, Python, Excel and Power BI.</li>
+  <br>
+  <li><b>Excel dashboards:</b> building KPI cards, charts, slicers and navigation buttons without code.</li>
   <br>
   <li><b>DAX:</b> creating MTD and YoY measures for time comparisons.</li>
   <br>
-  <li><b>Dashboard design:</b> using a consistent layout, slicers and page navigation.</li>
-  <br>
-  <li><b>Business thinking:</b> choosing KPIs that a bank manager actually needs.</li>
+  <li><b>Business thinking:</b> choosing KPIs that a bank manager actually needs, and defining good and bad loans clearly.</li>
 </ol>
 
 <br>
@@ -208,11 +229,13 @@ The full problem statement is in
 <h1 id="challenges">🧗 Challenges I Faced</h1>
 
 <ol>
-  <li><b>Defining good and bad loans:</b> the classification depends on loan status, so the rule had to be clear and consistent.</li>
+  <li><b>Defining good and bad loans:</b> the groups depend on loan status, so the rule had to be clear and consistent.</li>
   <br>
-  <li><b>Time intelligence:</b> MTD and YoY measures need a proper date table.</li>
+  <li><b>Time comparisons:</b> MTD, MoM and YoY need a proper date table.</li>
   <br>
   <li><b>Matching results:</b> keeping SQL, Python, Excel and Power BI numbers consistent.</li>
+  <br>
+  <li><b>Dashboard design:</b> keeping the Excel layout clean, with aligned cards and readable colors.</li>
 </ol>
 
 <br>
@@ -226,16 +249,22 @@ The full problem statement is in
   <br>
   <li>Run <code>Bank Loan Analysis.ipynb</code> in Jupyter Notebook or Google Colab.</li>
   <br>
-  <li>Open <code>Bank Loan Report_Power BI.pbix</code> in <b>Power BI Desktop</b> (free) and use the slicers and page buttons.</li>
+  <li>Open <code>Bank Loan Report .xlsx</code> in <b>Excel</b> and go to the <b>Summary</b> sheet. Use the slicers and buttons.</li>
+  <br>
+  <li>Open <code>Bank Loan Report_Power BI.pbix</code> in <b>Power BI Desktop</b> (free) and explore the three pages.</li>
 </ol>
+
+<p>
+<b>Note:</b> GitHub cannot preview Excel and Power BI files. Click the file, then the download icon, and open it on your computer.
+</p>
 
 <br>
 
 <h1 id="conclusion">✅ Conclusion</h1>
 
 <p>
-This project follows a complete analytics workflow: a business problem, data analysis in SQL and Python, an Excel report, and an interactive Power BI dashboard.
-It gives a bank a clear view of its lending performance, and it separates good loans from bad loans so risk is easy to see.
+This project follows a complete analytics workflow: a business problem, analysis in SQL and Python, and two interactive dashboards in Excel and Power BI.
+It gives a bank a clear view of its lending performance and separates good loans from bad loans, so risk is easy to see.
 </p>
 
 <hr>
