@@ -154,7 +154,7 @@ Each dashboard has <b>navigation buttons</b> (Summary, Overview, Details) and <b
 <h2>1️⃣ Summary Dashboard</h2>
 
 <p align="center">
-  <img src="images/1_excel_summary.png" width="850" alt="Excel Bank Loan Report Summary dashboard">
+  <img src="images/Summary_EXCEL.png" width="850" alt="Excel Bank Loan Report Summary dashboard">
 </p>
 <p align="center"><i>Excel Summary dashboard: KPI cards with MTD and MoM, good vs bad loans, and results by loan status.</i></p>
 
